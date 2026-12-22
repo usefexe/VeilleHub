@@ -139,7 +139,7 @@
             </header>
 
             <p class="font-body text-body-sm text-on-surface-variant">
-                32 évaluées, 6 planifiées
+                <?= $pptcountvalide ?> évaluées, <?= $pptnonvalide ?> planifiées
             </p>
 
         </article>
@@ -156,7 +156,7 @@
                     </h2>
 
                     <p class="font-headline text-headline-lg text-on-surface tabular-nums">
-                        15,4 / 20
+                       <?= $moyenne ?> / 20
                     </p>
 
                 </div>
@@ -229,122 +229,42 @@
                     </thead>
 
                     <tbody class="divide-y divide-outline-variant">
-
+                          <?php foreach($resentppt as $rs):  ?>
                         <!-- Ligne 1 -->
                         <tr class="hover:bg-surface-hover">
 
                             <td class="px-6 py-3.5 font-title text-title-sm text-on-surface">
-                                Camille Dupont
+                                 <?= $rs["nom"] ?>
                             </td>
 
                             <td class="px-6 py-3.5 font-body text-body-md text-on-surface-variant">
-                                Architecture MVC en PHP 8
+                                 <?= $rs["titre"] ?>
                             </td>
 
                             <td class="px-6 py-3.5 font-body text-body-sm text-on-surface-variant">
-                                18/12/2026
+                                 <?= $rs["date_presentation"] ?>
                             </td>
 
                             <td class="px-6 py-3.5 font-title text-title-sm text-on-surface">
-                                18,0 / 20
+                                 <?= $rs["note"]??'--' ?> / 20
                             </td>
 
                             <td class="px-6 py-3.5">
-
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                             <?php if(  $rs["note"] ){
+                               echo  ' <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
                                     Évaluée
-                                </span>
-
-                            </td>
-
-                        </tr>
-
-                        <!-- Ligne 2 -->
-                        <tr class="hover:bg-surface-hover">
-
-                            <td class="px-6 py-3.5 font-title text-title-sm text-on-surface">
-                                Lucas Martin
-                            </td>
-
-                            <td class="px-6 py-3.5 font-body text-body-md text-on-surface-variant">
-                                Requêtes SQL &amp; Indexation MySQL
-                            </td>
-
-                            <td class="px-6 py-3.5 font-body text-body-sm text-on-surface-variant">
-                                16/12/2026
-                            </td>
-
-                            <td class="px-6 py-3.5 font-title text-title-sm text-on-surface">
-                                17,0 / 20
-                            </td>
-
-                            <td class="px-6 py-3.5">
-
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
-                                    Évaluée
-                                </span>
-
-                            </td>
-
-                        </tr>
-
-                        <!-- Ligne 3 -->
-                        <tr class="hover:bg-surface-hover">
-
-                            <td class="px-6 py-3.5 font-title text-title-sm text-on-surface">
-                                Inès Benali
-                            </td>
-
-                            <td class="px-6 py-3.5 font-body text-body-md text-on-surface-variant">
-                                Tailwind CSS &amp; Design Responsive
-                            </td>
-
-                            <td class="px-6 py-3.5 font-body text-body-sm text-on-surface-variant">
-                                15/12/2026
-                            </td>
-
-                            <td class="px-6 py-3.5 font-title text-title-sm text-on-surface">
-                                16,5 / 20
-                            </td>
-
-                            <td class="px-6 py-3.5">
-
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
-                                    Évaluée
-                                </span>
-
-                            </td>
-
-                        </tr>
-
-                        <!-- Ligne 4 -->
-                        <tr class="hover:bg-surface-hover">
-
-                            <td class="px-6 py-3.5 font-title text-title-sm text-on-surface">
-                                Hugo Petit
-                            </td>
-
-                            <td class="px-6 py-3.5 font-body text-body-md text-on-surface-variant">
-                                Authentification et Sessions PHP
-                            </td>
-
-                            <td class="px-6 py-3.5 font-body text-body-sm text-on-surface-variant">
-                                22/12/2026
-                            </td>
-
-                            <td class="px-6 py-3.5">
-                                —
-                            </td>
-
-                            <td class="px-6 py-3.5">
-
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                                </span>';
+                              }else{
+                              echo  '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
                                     Planifiée
-                                </span>
-
+                                </span>';
+                               }?>
+                             
                             </td>
 
                         </tr>
+                    <?php endforeach;?>
+                        
 
                     </tbody>
 
@@ -371,94 +291,39 @@
             </header>
 
             <ul class="divide-y divide-outline-variant">
-
+              
+    <?php foreach($top3app as $index=>$pr):?>
                 <!-- Premier -->
                 <li class="px-6 py-4 flex items-center justify-between gap-4">
 
                     <div class="flex items-center gap-3 min-w-0">
 
-                        <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
-                            1
+                        <div class="w-8 h-8 rounded-full <?= ((int) $index === 0) ? 'bg-green-600 text-white' : 'bg-black text-white' ?> text-on-primary-container flex items-center justify-center shrink-0">
+                            <?=$index+1?>
                         </div>
 
                         <div class="min-w-0">
 
                             <p class="font-title text-title-sm text-on-surface truncate">
-                                Camille Dupont
+                                <?= $pr['nom'] ?>
                             </p>
 
                             <p class="font-body text-body-sm text-on-surface-variant">
-                                4 présentations évaluées
+                                <?= $pr['count(p.note)'] ?>
+                                présentations évaluées
                             </p>
 
                         </div>
 
                     </div>
 
-                    <span class="font-title text-title-sm text-success shrink-0">
-                        17,5 / 20
+                    <span class="font-title text-title-sm <?= ((int) $index === 0) ? 'text-success' : 'text-black-800' ?>  shrink-0">
+                        <?= $pr['round(avg(p.note),2)'] ?> / 20
                     </span>
 
                 </li>
 
-                <!-- Deuxième -->
-                <li class="px-6 py-4 flex items-center justify-between gap-4">
-
-                    <div class="flex items-center gap-3 min-w-0">
-
-                        <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                            2
-                        </div>
-
-                        <div class="min-w-0">
-
-                            <p class="font-title text-title-sm text-on-surface truncate">
-                                Lucas Martin
-                            </p>
-
-                            <p class="font-body text-body-sm text-on-surface-variant">
-                                3 présentations évaluées
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <span class="font-title text-title-sm text-on-surface shrink-0">
-                        16,8 / 20
-                    </span>
-
-                </li>
-
-                <!-- Troisième -->
-                <li class="px-6 py-4 flex items-center justify-between gap-4">
-
-                    <div class="flex items-center gap-3 min-w-0">
-
-                        <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-                            3
-                        </div>
-
-                        <div class="min-w-0">
-
-                            <p class="font-title text-title-sm text-on-surface truncate">
-                                Inès Benali
-                            </p>
-
-                            <p class="font-body text-body-sm text-on-surface-variant">
-                                3 présentations évaluées
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    <span class="font-title text-title-sm text-on-surface shrink-0">
-                        16,2 / 20
-                    </span>
-
-                </li>
-
+                <?php endforeach ;?>
             </ul>
 
         </section>
