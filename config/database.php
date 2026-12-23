@@ -8,7 +8,7 @@ try{
  $conection = new PDO("mysql:host=$host;dbname=$dbname;port=$port",
  $user,$pass
  );
- echo 'db conected ';
+
 }catch(PDOException $e){
  echo 'hahah';
  echo $e->getMessage();
