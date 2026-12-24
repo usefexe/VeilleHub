@@ -1,4 +1,4 @@
-
+<?php ob_start(); ?>
 <?php require './includes/head.php' ?>
  <body class="bg-background text-on-background font-body antialiased">
 
@@ -10,7 +10,7 @@
 
             <?php require 'includes/header.php'; ?>
 
-            <?php require 'includes/mainsucsess.php'; ?>
+            <?php require 'includes/mainapp.php'; ?>
 
         </div>
 

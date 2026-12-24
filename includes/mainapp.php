@@ -1,8 +1,13 @@
+
 <?php 
+$nmerr = null;
+$prerr = null;
+$emerr = null;
 require './config/database.php';
 $stmt = $conection->query("select id , nom, pernom,email from apprenants;")->fetchAll();
 if($_SERVER['REQUEST_METHOD']==='POST'){
-    echo $_SERVER['REQUEST_METHOD'];
+
+
 $name=$_POST['nom'];
 $email = $_POST['email'];
 $prenom = $_POST['prenom'];
@@ -16,9 +21,9 @@ if(strlen($name??'')<3){
 $nmerr=null;
  $prerr=null;
  $emerr=null;
- $stmcre=$conection->prepare('insert into apprenants (nom,prenom,email) values (? ,? ,?); ');
+ $stmcre=$conection->prepare('insert into apprenants (nom,pernom,email) values (? ,? ,?); ');
  $stmcre->execute([$name,$prenom,$email]);
-header('location: localhost:8000/sucsses.php');
+header('location: sucsses.php');
  exit;
 
 
@@ -67,12 +72,16 @@ header('location: localhost:8000/sucsses.php');
           <td class="px-6 py-4 text-sm text-slate-600"><?= $app['email'] ?></td>
           <td class="px-6 py-4 text-right">
             <div class="inline-flex items-center gap-1">
-              <button type="button" aria-label="Modifier" class="p-2 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 cursor-pointer">
-                <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i>
-              </button>
-              <button type="button" aria-label="Supprimer" class="p-2 rounded-lg text-slate-600 hover:text-red-600 hover:bg-red-100 cursor-pointer">
-                <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
-              </button>
+              <form method="get"  action="../editeapp.php"><button type="submit" aria-label="Modifier" class="p-2 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 cursor-pointer">
+                <input type="hidden" name="id" value=<?= $app['id'] ?>/>
+                 <i  type='submit' data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i>
+              </button></form>
+             
+             
+              <form action="../deleteapp.php"  method="POST"> <button type='submit'  aria-label="Supprimer" class="p-2 rounded-lg text-slate-600 hover:text-red-600 hover:bg-red-100 cursor-pointer">
+            <input type="hidden" name="id" value=<?= $app['id'] ?>/>
+              <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+              </button></form>
             </div>
           </td>
         </tr>

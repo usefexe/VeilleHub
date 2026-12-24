@@ -10,7 +10,7 @@
 
             <?php require 'includes/header.php'; ?>
 
-            <?php require 'includes/main.php'; ?>
+            <?php require 'includes/mainsucsess.php'; ?>
 
         </div>
 
