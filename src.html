@@ -1,0 +1,902 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des présentations — EduTrack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'secondary': '#64748B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#334155',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'surface-hover': '#F8FAFC',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Barre latérale -->
+    <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 bg-surface border-r border-outline-variant min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-6 flex items-center gap-3 border-b border-outline-variant">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">EduTrack</span>
+        </div>
+
+        <nav aria-label="Navigation principale" class="p-4 flex flex-col gap-1">
+          <a href="../tableau-de-bord/TableauDeBord.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Tableau de bord</span>
+          </a>
+          <a href="../sujets/Sujets.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="book-open" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sujets</span>
+          </a>
+          <a href="../apprenants/Apprenants.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="users" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Apprenants</span>
+          </a>
+          <a href="../presentations/Presentations.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container">
+            <i data-lucide="presentation" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Présentations</span>
+          </a>
+          <a href="../statistiques/Statistiques.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="bar-chart-3" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Statistiques</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant">
+        <a href="../connexion/Connexion.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-danger-container hover:text-on-danger-container transition-colors duration-state-change">
+          <i data-lucide="log-out" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Déconnexion</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Zone principale -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-6 bg-surface border-b border-outline-variant flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Ouvrir le menu" class="lg:hidden p-2 rounded text-on-surface-variant hover:bg-surface-hover cursor-pointer">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Gestion des présentations</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex flex-col items-end">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Marc Lefèvre</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Formateur</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">ML</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <!-- En-tête d'action -->
+        <section class="flex flex-wrap items-center justify-between gap-4">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Triées de la plus récente à la plus ancienne</p>
+          <a href="#plan-card" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shadow-sm">
+            <i data-lucide="calendar-plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Planifier une présentation</span>
+          </a>
+        </section>
+
+        <!-- Tableau des présentations -->
+        <section data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-subtle border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-6 py-3.5 text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">Apprenant</span>
+                </th>
+                <th scope="col" class="px-6 py-3.5 text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">Sujet</span>
+                </th>
+                <th scope="col" class="px-6 py-3.5 text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">Date</span>
+                </th>
+                <th scope="col" class="px-6 py-3.5 text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">Note /20</span>
+                </th>
+                <th scope="col" class="px-6 py-3.5 text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">Statut</span>
+                </th>
+                <th scope="col" class="px-6 py-3.5 text-right text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">Actions</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-hover">
+                <td class="px-6 py-4"><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Chloé Garnier</span></td>
+                <td class="px-6 py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Manipulation du DOM en JavaScript</span></td>
+                <td class="px-6 py-4 tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">23/12/2026</span></td>
+                <td class="px-6 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">—</span></td>
+                <td class="px-6 py-4">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Planifiée</span>
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" data-grade-learner="Chloé Garnier" data-grade-subject="Manipulation du DOM en JavaScript" aria-label="Noter la présentation" class="px-2.5 py-1.5 rounded text-primary hover:bg-primary-container inline-flex items-center gap-1.5 cursor-pointer">
+                      <i data-lucide="award" class="w-4 h-4" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Noter</span>
+                    </button>
+                    <button type="button" aria-label="Supprimer" class="p-2 rounded text-on-surface-variant hover:text-danger hover:bg-danger-container cursor-pointer">
+                      <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-hover">
+                <td class="px-6 py-4"><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Hugo Petit</span></td>
+                <td class="px-6 py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Authentification et Sessions PHP</span></td>
+                <td class="px-6 py-4 tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">22/12/2026</span></td>
+                <td class="px-6 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">—</span></td>
+                <td class="px-6 py-4">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Planifiée</span>
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" data-grade-learner="Hugo Petit" data-grade-subject="Authentification et Sessions PHP" aria-label="Noter la présentation" class="px-2.5 py-1.5 rounded text-primary hover:bg-primary-container inline-flex items-center gap-1.5 cursor-pointer">
+                      <i data-lucide="award" class="w-4 h-4" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Noter</span>
+                    </button>
+                    <button type="button" aria-label="Supprimer" class="p-2 rounded text-on-surface-variant hover:text-danger hover:bg-danger-container cursor-pointer">
+                      <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-hover">
+                <td class="px-6 py-4"><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Camille Dupont</span></td>
+                <td class="px-6 py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Architecture MVC en PHP 8</span></td>
+                <td class="px-6 py-4 tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">18/12/2026</span></td>
+                <td class="px-6 py-4 tabular-nums"><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">18,0 / 20</span></td>
+                <td class="px-6 py-4">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Évaluée</span>
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" data-grade-learner="Camille Dupont" data-grade-subject="Architecture MVC en PHP 8" aria-label="Modifier la note" class="px-2.5 py-1.5 rounded text-on-surface-variant hover:text-primary hover:bg-primary-container inline-flex items-center gap-1.5 cursor-pointer">
+                      <i data-lucide="award" class="w-4 h-4" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Noter</span>
+                    </button>
+                    <button type="button" aria-label="Supprimer" class="p-2 rounded text-on-surface-variant hover:text-danger hover:bg-danger-container cursor-pointer">
+                      <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-surface-hover">
+                <td class="px-6 py-4"><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Lucas Martin</span></td>
+                <td class="px-6 py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Requêtes SQL &amp; Indexation MySQL</span></td>
+                <td class="px-6 py-4 tabular-nums"><span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">16/12/2026</span></td>
+                <td class="px-6 py-4 tabular-nums"><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">17,0 / 20</span></td>
+                <td class="px-6 py-4">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Évaluée</span>
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" data-grade-learner="Lucas Martin" data-grade-subject="Requêtes SQL &amp; Indexation MySQL" aria-label="Modifier la note" class="px-2.5 py-1.5 rounded text-on-surface-variant hover:text-primary hover:bg-primary-container inline-flex items-center gap-1.5 cursor-pointer">
+                      <i data-lucide="award" class="w-4 h-4" aria-hidden="true"></i>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Noter</span>
+                    </button>
+                    <button type="button" aria-label="Supprimer" class="p-2 rounded text-on-surface-variant hover:text-danger hover:bg-danger-container cursor-pointer">
+                      <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Formulaires : Planification & Évaluation -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Formulaire de planification -->
+          <article id="plan-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
+            <header class="px-6 py-4 border-b border-outline-variant">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Planifier une présentation</h2>
+            </header>
+            <form class="p-6 flex flex-col gap-4">
+              <!-- Avertissement doublon apprenant/sujet -->
+              <div id="duplicate-warning" role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex items-start gap-3 p-3.5 rounded border border-warning bg-warning-container text-on-warning-container">
+                <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Attention : Camille Dupont a déjà présenté le sujet « Architecture MVC en PHP 8 ».</span>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Apprenant</span>
+                <select class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                  <option selected>Camille Dupont</option>
+                  <option>Lucas Martin</option>
+                  <option>Inès Benali</option>
+                  <option>Hugo Petit</option>
+                  <option>Chloé Garnier</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Sujet</span>
+                <select class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                  <option selected>Architecture MVC en PHP 8</option>
+                  <option>Requêtes SQL &amp; Indexation MySQL</option>
+                  <option>Tailwind CSS &amp; Design Responsive</option>
+                  <option>API REST &amp; Format JSON</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Date de passage</span>
+                <input type="date" value="2026-12-24" class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+              </label>
+
+              <footer class="pt-4 border-t border-outline-variant flex items-center justify-end gap-3">
+                <button type="reset" class="px-4 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-hover cursor-pointer">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Annuler</span>
+                </button>
+                <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover cursor-pointer">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Enregistrer</span>
+                </button>
+              </footer>
+            </form>
+          </article>
+
+          <!-- Formulaire de notation -->
+          <article id="grade-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
+            <header class="px-6 py-4 border-b border-outline-variant">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Évaluer la présentation</h2>
+            </header>
+            <form class="p-6 flex flex-col gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-3.5 rounded bg-surface-subtle border border-outline-variant">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Apprenant</span>
+                  <span id="grade-learner-name" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Hugo Petit</span>
+                </div>
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Sujet</span>
+                  <span id="grade-subject-title" data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Authentification et Sessions PHP</span>
+                </div>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Note sur 20</span>
+                <input type="number" min="0" max="20" step="0.5" placeholder="Ex : 16.5" class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Commentaire / Feedback</span>
+                <textarea rows="3" placeholder="Points forts, axes d&#39;amélioration, clarté de la démonstration..." class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"></textarea>
+              </label>
+
+              <footer class="pt-4 border-t border-outline-variant flex items-center justify-end gap-3">
+                <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover cursor-pointer">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Enregistrer la note</span>
+                </button>
+              </footer>
+            </form>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      document.querySelectorAll('[data-grade-learner]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('grade-learner-name').textContent = btn.dataset.gradeLearner;
+          document.getElementById('grade-subject-title').textContent = btn.dataset.gradeSubject;
+          document.getElementById('grade-card').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    });
+  </script>
+
+
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des sujets — EduTrack</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'secondary': '#64748B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F1F5F9',
+        'on-secondary-container': '#334155',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'surface-hover': '#F8FAFC',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Barre latérale -->
+    <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 bg-surface border-r border-outline-variant min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-6 flex items-center gap-3 border-b border-outline-variant">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">EduTrack</span>
+        </div>
+
+        <nav aria-label="Navigation principale" class="p-4 flex flex-col gap-1">
+          <a href="../tableau-de-bord/TableauDeBord.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Tableau de bord</span>
+          </a>
+          <a href="../sujets/Sujets.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container">
+            <i data-lucide="book-open" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sujets</span>
+          </a>
+          <a href="../apprenants/Apprenants.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="users" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Apprenants</span>
+          </a>
+          <a href="../presentations/Presentations.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="presentation" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Présentations</span>
+          </a>
+          <a href="../statistiques/Statistiques.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <i data-lucide="bar-chart-3" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Statistiques</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant">
+        <a href="../connexion/Connexion.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-danger-container hover:text-on-danger-container transition-colors duration-state-change">
+          <i data-lucide="log-out" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Déconnexion</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Zone principale -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-6 bg-surface border-b border-outline-variant flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" class="lg:hidden p-2 rounded text-on-surface-variant hover:bg-surface-hover cursor-pointer">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Gestion des sujets</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex flex-col items-end">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Marc Lefèvre</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Formateur</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">ML</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <!-- Message d'avertissement si sujet déjà présenté -->
+        <div id="subject-warning-alert" role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex items-start justify-between gap-3 p-4 rounded border border-warning bg-warning-container text-on-warning-container">
+          <div class="flex items-start gap-3">
+            <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+            <span id="warning-text" data-design-text-token="body-md" class="font-body text-body-md">Ce sujet a déjà été présenté par un apprenant et ne peut pas être supprimé.</span>
+          </div>
+          <button id="close-warning-btn" type="button" aria-label="Fermer l&#39;avertissement" class="p-1 rounded hover:opacity-75 shrink-0 cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Barre d'outils : filtre catégorie + bouton Ajouter -->
+        <section class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <label for="category-filter" class="sr-only">Filtrer par catégorie</label>
+            <select id="category-filter" class="px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+              <option value="all">Toutes les catégories</option>
+              <option value="Back-end">Back-end</option>
+              <option value="Front-end">Front-end</option>
+              <option value="Base de données">Base de données</option>
+              <option value="Sécurité">Sécurité</option>
+              <option value="Qualité">Qualité</option>
+            </select>
+          </div>
+
+          <button id="open-add-subject-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shadow-sm cursor-pointer">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Ajouter un sujet</span>
+          </button>
+        </section>
+
+        <!-- Tableau des sujets -->
+        <section data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-subtle border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-6 py-3.5 text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">ID</span>
+                </th>
+                <th scope="col" class="px-6 py-3.5 text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">Titre</span>
+                </th>
+                <th scope="col" class="px-6 py-3.5 text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">Catégorie</span>
+                </th>
+                <th scope="col" class="px-6 py-3.5 text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">Formateur</span>
+                </th>
+                <th scope="col" class="px-6 py-3.5 text-right text-on-surface-variant">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider">Actions</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="subjects-tbody" class="divide-y divide-outline-variant">
+              <tr data-category="Back-end" data-presented="true" class="hover:bg-surface-hover">
+                <td class="px-6 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">#01</span></td>
+                <td class="px-6 py-4"><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Architecture MVC en PHP 8</span></td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Back-end</span>
+                  </span>
+                </td>
+                <td class="px-6 py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Marc Lefèvre</span></td>
+                <td class="px-6 py-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" data-action="edit" data-title="Architecture MVC en PHP 8" data-cat="Back-end" data-trainer="Marc Lefèvre" aria-label="Modifier le sujet" class="p-2 rounded text-on-surface-variant hover:text-primary hover:bg-primary-container cursor-pointer">
+                      <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" data-action="delete" data-presented="true" data-title="Architecture MVC en PHP 8" aria-label="Supprimer le sujet" class="p-2 rounded text-on-surface-variant hover:text-danger hover:bg-danger-container cursor-pointer">
+                      <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-category="Base de données" data-presented="true" class="hover:bg-surface-hover">
+                <td class="px-6 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">#02</span></td>
+                <td class="px-6 py-4"><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Requêtes SQL &amp; Indexation MySQL</span></td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Base de données</span>
+                  </span>
+                </td>
+                <td class="px-6 py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sophie Bernard</span></td>
+                <td class="px-6 py-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" data-action="edit" data-title="Requêtes SQL &amp; Indexation MySQL" data-cat="Base de données" data-trainer="Sophie Bernard" aria-label="Modifier le sujet" class="p-2 rounded text-on-surface-variant hover:text-primary hover:bg-primary-container cursor-pointer">
+                      <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" data-action="delete" data-presented="true" data-title="Requêtes SQL &amp; Indexation MySQL" aria-label="Supprimer le sujet" class="p-2 rounded text-on-surface-variant hover:text-danger hover:bg-danger-container cursor-pointer">
+                      <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-category="Front-end" data-presented="true" class="hover:bg-surface-hover">
+                <td class="px-6 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">#03</span></td>
+                <td class="px-6 py-4"><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Tailwind CSS &amp; Design Responsive</span></td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Front-end</span>
+                  </span>
+                </td>
+                <td class="px-6 py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Thomas Moreau</span></td>
+                <td class="px-6 py-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" data-action="edit" data-title="Tailwind CSS &amp; Design Responsive" data-cat="Front-end" data-trainer="Thomas Moreau" aria-label="Modifier le sujet" class="p-2 rounded text-on-surface-variant hover:text-primary hover:bg-primary-container cursor-pointer">
+                      <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" data-action="delete" data-presented="true" data-title="Tailwind CSS &amp; Design Responsive" aria-label="Supprimer le sujet" class="p-2 rounded text-on-surface-variant hover:text-danger hover:bg-danger-container cursor-pointer">
+                      <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-category="Back-end" data-presented="false" class="hover:bg-surface-hover">
+                <td class="px-6 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">#06</span></td>
+                <td class="px-6 py-4"><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">API REST &amp; Format JSON</span></td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Back-end</span>
+                  </span>
+                </td>
+                <td class="px-6 py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Marc Lefèvre</span></td>
+                <td class="px-6 py-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" data-action="edit" data-title="API REST &amp; Format JSON" data-cat="Back-end" data-trainer="Marc Lefèvre" aria-label="Modifier le sujet" class="p-2 rounded text-on-surface-variant hover:text-primary hover:bg-primary-container cursor-pointer">
+                      <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" data-action="delete" data-presented="false" data-title="API REST &amp; Format JSON" aria-label="Supprimer le sujet" class="p-2 rounded text-on-surface-variant hover:text-danger hover:bg-danger-container cursor-pointer">
+                      <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-category="Qualité" data-presented="false" class="hover:bg-surface-hover">
+                <td class="px-6 py-4 tabular-nums"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">#07</span></td>
+                <td class="px-6 py-4"><span data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Tests unitaires avec PHPUnit</span></td>
+                <td class="px-6 py-4">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Qualité</span>
+                  </span>
+                </td>
+                <td class="px-6 py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sophie Bernard</span></td>
+                <td class="px-6 py-4 text-right">
+                  <div class="inline-flex items-center gap-1">
+                    <button type="button" data-action="edit" data-title="Tests unitaires avec PHPUnit" data-cat="Qualité" data-trainer="Sophie Bernard" aria-label="Modifier le sujet" class="p-2 rounded text-on-surface-variant hover:text-primary hover:bg-primary-container cursor-pointer">
+                      <i data-lucide="pencil" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" data-action="delete" data-presented="false" data-title="Tests unitaires avec PHPUnit" aria-label="Supprimer le sujet" class="p-2 rounded text-on-surface-variant hover:text-danger hover:bg-danger-container cursor-pointer">
+                      <i data-lucide="trash-2" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Formulaires séparés (Ajouter / Modifier) affichés en aperçu clair sous le tableau -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Formulaire d'ajout -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
+            <header class="px-6 py-4 border-b border-outline-variant">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ajouter un sujet</h2>
+            </header>
+            <form class="p-6 flex flex-col gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Titre</span>
+                <input type="text" placeholder="Ex : Sécurité des requêtes PDO" class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Description</span>
+                <textarea rows="3" placeholder="Objectifs et points clés à aborder..." class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"></textarea>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Catégorie</span>
+                  <select class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                    <option>Back-end</option>
+                    <option>Front-end</option>
+                    <option>Base de données</option>
+                    <option>Sécurité</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Formateur</span>
+                  <select class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                    <option>Marc Lefèvre</option>
+                    <option>Sophie Bernard</option>
+                    <option>Thomas Moreau</option>
+                  </select>
+                </label>
+              </div>
+              <footer class="pt-4 border-t border-outline-variant flex items-center justify-end gap-3">
+                <button type="reset" class="px-4 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-hover cursor-pointer">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Annuler</span>
+                </button>
+                <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover cursor-pointer">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Enregistrer</span>
+                </button>
+              </footer>
+            </form>
+          </article>
+
+          <!-- Formulaire de modification -->
+          <article id="edit-subject-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
+            <header class="px-6 py-4 border-b border-outline-variant">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Modifier un sujet</h2>
+            </header>
+            <form class="p-6 flex flex-col gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Titre</span>
+                <input id="edit-title" type="text" value="Architecture MVC en PHP 8" class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Description</span>
+                <textarea rows="3" class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">Structuration d&#39;une application PHP 8 orientée objet selon le modèle Modèle-Vue-Contrôleur.</textarea>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Catégorie</span>
+                  <select id="edit-cat" class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                    <option selected>Back-end</option>
+                    <option>Front-end</option>
+                    <option>Base de données</option>
+                    <option>Sécurité</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Formateur</span>
+                  <select id="edit-trainer" class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary">
+                    <option selected>Marc Lefèvre</option>
+                    <option>Sophie Bernard</option>
+                    <option>Thomas Moreau</option>
+                  </select>
+                </label>
+              </div>
+              <footer class="pt-4 border-t border-outline-variant flex items-center justify-end gap-3">
+                <button type="reset" class="px-4 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-hover cursor-pointer">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Annuler</span>
+                </button>
+                <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover cursor-pointer">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Enregistrer</span>
+                </button>
+              </footer>
+            </form>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Dialogue de confirmation de suppression -->
+  <dialog id="delete-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" class="m-auto p-0 w-full max-w-md bg-surface border border-outline-variant rounded-md shadow-lg overflow-hidden">
+    <header class="px-6 pt-6 pb-2 flex items-start gap-4">
+      <div class="w-10 h-10 rounded-full bg-danger-container text-danger flex items-center justify-center shrink-0">
+        <i data-lucide="alert-triangle" class="w-5 h-5" aria-hidden="true"></i>
+      </div>
+      <div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Confirmer la suppression</h2>
+      </div>
+    </header>
+    <div class="px-6 pb-6 pl-20">
+      <p id="delete-dialog-msg" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        Êtes-vous sûr de vouloir supprimer ce sujet ? Cette action est irréversible.
+      </p>
+    </div>
+    <footer class="px-6 py-4 bg-surface-subtle border-t border-outline-variant flex items-center justify-end gap-3">
+      <button id="cancel-delete-btn" type="button" class="px-4 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-hover cursor-pointer">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Annuler</span>
+      </button>
+      <button id="confirm-delete-btn" type="button" class="px-4 py-2 rounded bg-danger text-on-danger hover:opacity-90 cursor-pointer">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Supprimer</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const filter = document.getElementById('category-filter');
+      const rows = document.querySelectorAll('#subjects-tbody tr');
+      const warningAlert = document.getElementById('subject-warning-alert');
+      const warningText = document.getElementById('warning-text');
+      const deleteDialog = document.getElementById('delete-dialog');
+      const deleteDialogMsg = document.getElementById('delete-dialog-msg');
+
+      filter.addEventListener('change', () => {
+        const val = filter.value;
+        rows.forEach((row) => {
+          row.hidden = val !== 'all' && row.dataset.category !== val;
+        });
+      });
+
+      document.getElementById('close-warning-btn').addEventListener('click', () => {
+        warningAlert.hidden = true;
+      });
+
+      document.querySelectorAll('[data-action="edit"]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('edit-title').value = btn.dataset.title;
+          document.getElementById('edit-cat').value = btn.dataset.cat;
+          document.getElementById('edit-trainer').value = btn.dataset.trainer;
+          document.getElementById('edit-subject-card').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-action="delete"]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.presented === 'true') {
+            warningText.textContent = `Impossible de supprimer « ${btn.dataset.title} » : ce sujet a déjà été présenté par un apprenant.`;
+            warningAlert.hidden = false;
+          } else {
+            deleteDialogMsg.textContent = `Êtes-vous sûr de vouloir supprimer le sujet « ${btn.dataset.title} » ? Cette action est irréversible.`;
+            deleteDialog.showModal();
+          }
+        });
+      });
+
+      document.getElementById('cancel-delete-btn').addEventListener('click', () => deleteDialog.close());
+      document.getElementById('confirm-delete-btn').addEventListener('click', () => deleteDialog.close());
+    });
+  </script>
+
+
+</body></html>

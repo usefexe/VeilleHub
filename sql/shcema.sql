@@ -1,3 +1,5 @@
+
+
 use veillehub;
 create Table formateurs (
  id int PRIMARY KEY AUTO_INCREMENT,
@@ -36,3 +38,12 @@ CREATE TABLE presentation (
     FOREIGN KEY (apprenant_id) REFERENCES apprenants(id) ON DELETE CASCADE,
     FOREIGN KEY (sujet_id) REFERENCES sujets(id) ON DELETE RESTRICT
 );
+insert into sujets (titre,categorie) values('Ressponsive design','front');
+
+
+select * from sujets
+
+-- select  s.titre as titre,s.categorie as categorie , ap.nom as nom,ap.pernom as prenom
+-- from presentation p  
+-- join apprenants ap on ap.id = p.apprenant_id
+-- RIGHT JOIN sujets s on s.id=p.sujet_id;

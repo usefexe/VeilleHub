@@ -23,7 +23,6 @@
                         'primary-hover': '#4338CA',
                         'primary-container': '#EEF2FF',
                         'on-primary-container': '#3730A3',
-
                         'secondary': '#64748B',
                         'on-secondary': '#FFFFFF',
                         'secondary-container': '#F1F5F9',
